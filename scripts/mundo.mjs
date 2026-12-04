@@ -44,7 +44,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
 <text x="72" y="62" fill="#ff7a3d" font-family="${font}" font-size="13" font-weight="700" letter-spacing="3">MI ÚLTIMO AÑO EN GITHUB</text>
 ${stat(128, fmt(cal.totalContributions), 'CONTRIBUCIONES')}
 ${stat(208, `${cur} ${cur === 1 ? 'día' : 'días'}`, 'RACHA ACTUAL')}
-${stat(288, `${best} días`, 'MEJOR RACHA')}
+${stat(288, `${best} ${best === 1 ? "día" : "días"}`, "MEJOR RACHA")}
 <g>${dots}</g>
 <text x="${X0 - 6}" y="${H - 34}" fill="#f4f4f4" fill-opacity="0.35" font-family="${font}" font-size="12" letter-spacing="1">Se actualiza solo cada día · ${new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</text>
 </svg>`
