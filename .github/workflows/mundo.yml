@@ -1,0 +1,46 @@
+# Regenera cada día la tarjeta de actividad y la serpiente del perfil
+name: Mi mundo
+
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Serpiente con mis contribuciones
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg?color_snake=#ff7a3d&color_dots=#ebedf0,#ffd9c2,#ffb385,#ff8f52,#ff7a3d
+            dist/snake-dark.svg?color_snake=#ff7a3d&color_dots=#161616,#5a2a12,#9a4418,#d9601f,#ff7a3d
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Tarjeta de actividad
+        run: node scripts/mundo.mjs > dist/stats.svg
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+
+      - name: Publicar en la rama output
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          commit_message: Actualiza mi mundo
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
